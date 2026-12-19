@@ -2,7 +2,7 @@
 
 Create two characters and bring their feelings to life on an interactive emotion stage. Character designs are saved in your browser.
 
-Choose from 47 hairstyles, including Long Messy with an eye-covering fringe. On the emotion stage, use **Fullscreen** to expand the animation and its controls; press Escape or **Exit fullscreen** to return.
+Choose from 69 hairstyles, including messy, eye-covering fringes, and natural or vivid hair colors. On the emotion stage, use **Fullscreen** to expand the animation and its controls; press Escape or **Exit fullscreen** to return.
 
 ## Development
 

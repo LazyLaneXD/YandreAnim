@@ -7,7 +7,7 @@ import type { Accessory, Character } from './types'
 const palettes = {
   skin: ['#f9d9c5', '#f3c7ac', '#e9b08f', '#d79772', '#b97753', '#8d563d', '#633c30'],
   eyes: ['#644333', '#8a7950', '#6b9dbc', '#7b9b72', '#9ca7a9', '#c28a49', '#9d83b6', '#d78ba1'],
-  hair: ['#29272a', '#624536', '#a16b4b', '#e7c780', '#c7754f', '#c7c9cb', '#e9a6b8', '#87b5d1', '#a591c1', '#a5cdb6', '#b84b52'],
+  hair: ['#29272a', '#624536', '#a16b4b', '#e7c780', '#c7754f', '#c7c9cb', '#e9a6b8', '#87b5d1', '#a591c1', '#a5cdb6', '#b84b52', '#ff4fa3', '#d62dff', '#7048e8', '#2368e8', '#00bcd4', '#16b88a', '#8bdc36', '#ff9b27', '#ff4655'],
 }
 
 function ColorPicker({ label, colors, value, onChange }: { label: string; colors: string[]; value: string; onChange: (value: string) => void }) {

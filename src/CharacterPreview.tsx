@@ -7,7 +7,9 @@ interface Props {
 }
 
 export function CharacterPreview({ character: c, emotion = 1, className = '' }: Props) {
-  const long = ['straight', 'wavy', 'bob', 'twintails', 'ponytail', 'wolf', 'braids', 'long-messy', 'shaggy', 'mullet', 'lob', 'hime', 'side-braid', 'long-curly', 'long-wavy', 'layered', 'shag', 'blunt-bangs', 'side-bangs', 'half-up'].includes(c.hairStyle)
+  const shortBack = ['bob', 'lob', 'shaggy', 'long-messy', 'mullet', 'shag', 'layered-mop', 'messy-mullet', 'surfer-shag', 'messy-bob', 'messy-wolf', 'curtain-shag']
+  const long = ['straight', 'wavy', 'twintails', 'ponytail', 'wolf', 'braids', 'hime', 'side-braid', 'long-curly', 'long-wavy', 'layered', 'blunt-bangs', 'side-bangs', 'half-up', 'tousled-waves', 'messy-side-fringe', 'choppy-long-bangs', ...shortBack].includes(c.hairStyle)
+  const eyeCovering = ['tousled-fringe', 'choppy-bangs', 'emo-sweep', 'messy-curtains', 'layered-mop', 'bedhead', 'messy-mullet', 'surfer-shag', 'curly-fringe', 'wispy-bangs', 'windswept', 'long-fringe', 'messy-undercut', 'messy-bob', 'messy-wolf', 'curtain-shag', 'tousled-waves', 'messy-pixie', 'messy-side-fringe', 'messy-ponytail', 'messy-space-buns', 'choppy-long-bangs'].includes(c.hairStyle)
   const hearts = emotion >= 4 && emotion <= 6
   const happy = emotion === 3
   const blush = c.accessories.includes('blush') || emotion >= 2
@@ -59,6 +61,28 @@ export function CharacterPreview({ character: c, emotion = 1, className = '' }: 
     'side-bangs': 'M51 82 Q43 27 100 27 Q157 27 149 82 L140 71 Q104 75 82 48 Q74 66 60 72Z',
     'half-up': 'M51 80 Q44 28 100 28 Q156 28 149 80 L139 69 Q115 62 100 43 Q85 62 61 70Z',
     'top-knot': 'M51 80 Q44 28 100 28 Q156 28 149 80 L139 68 Q115 61 100 44 Q84 61 61 70Z',
+    'tousled-fringe': 'M50 85 Q39 48 59 38 L55 28 L78 32 Q95 18 111 28 L133 25 L129 36 Q155 42 150 88 L142 80 L135 102 L124 91 L116 103 L104 88 L94 101 L83 89 L73 103 L63 91 L55 100Z',
+    'choppy-bangs': 'M50 82 Q42 28 99 27 Q157 28 150 82 L141 75 L137 102 L127 89 L118 105 L108 87 L98 100 L88 85 L79 104 L69 90 L60 100Z',
+    'emo-sweep': 'M50 83 Q39 31 98 27 Q153 25 150 81 L141 73 Q135 94 119 111 L119 96 Q99 108 81 109 L88 99 Q70 105 55 99Z',
+    'messy-curtains': 'M49 85 Q40 30 98 26 Q158 28 151 85 L143 79 L135 104 L127 92 L119 101 Q108 88 100 54 Q94 80 82 101 L74 93 L64 104 L57 84Z',
+    'layered-mop': 'M48 87 Q39 29 99 27 Q158 29 152 87 L144 80 L140 110 L130 98 L123 106 L113 89 L102 103 L91 87 L80 105 L70 94 L60 108 L56 88Z',
+    bedhead: 'M49 85 L45 55 L58 50 L53 33 L73 37 L78 23 L93 31 L103 18 L113 32 L131 23 L129 40 L147 35 L151 83 L141 77 L134 99 L122 88 L113 101 L101 85 L89 102 L79 89 L68 101 L59 89Z',
+    'messy-mullet': 'M49 84 L46 53 L58 49 L55 34 L76 36 L83 24 L96 31 L108 23 L119 33 L137 29 L150 47 L151 85 L142 79 L135 105 L125 91 L116 101 L105 85 L94 102 L83 90 L72 103 L61 91Z',
+    'surfer-shag': 'M48 87 Q36 58 51 46 Q42 28 70 30 Q82 20 100 27 Q120 19 132 31 Q157 31 152 52 Q162 67 151 87 L141 80 L134 103 Q123 98 118 88 L110 100 L98 83 L87 101 L78 90 L66 104 L58 89Z',
+    'curly-fringe': 'M49 84 Q38 74 47 64 Q37 54 48 46 Q43 33 56 31 Q59 19 72 24 Q81 14 92 22 Q104 13 113 22 Q126 15 133 27 Q147 25 147 39 Q160 45 153 58 Q160 68 151 84 L143 78 Q142 94 133 100 Q126 95 122 101 Q115 106 108 95 Q100 104 92 96 Q84 107 76 99 Q66 105 61 96 L54 101Z',
+    'wispy-bangs': 'M50 83 Q41 29 99 27 Q157 28 150 83 L141 74 L137 96 L127 86 L120 103 L113 85 L105 96 L99 76 L93 95 L86 82 L77 102 L71 86 L60 98Z',
+    windswept: 'M49 85 Q37 53 53 39 L43 33 L73 31 Q93 15 117 26 L141 20 L134 33 Q151 35 154 52 L166 52 L150 64 L151 83 L140 76 Q132 91 119 99 L124 87 Q104 102 87 104 L93 93 Q72 102 58 99Z',
+    'long-fringe': 'M50 83 Q40 29 100 27 Q157 28 150 83 L141 76 L137 108 L127 99 L118 109 L108 96 L99 106 L89 96 L79 109 L69 98 L59 108Z',
+    'messy-undercut': 'M52 80 L51 54 Q51 39 64 36 L60 25 L80 30 L91 20 L104 28 L119 22 L125 33 L142 29 L149 47 L148 80 L140 70 L133 99 L122 87 L113 101 L103 85 L92 100 L80 87 L68 99 L60 84Z',
+    'messy-bob': 'M49 84 Q39 29 100 27 Q158 29 151 84 L142 78 L137 104 L127 92 L118 101 L106 86 L95 101 L84 88 L73 104 L63 91 L57 101Z',
+    'messy-wolf': 'M48 86 L44 58 L56 48 L53 32 L74 35 L84 23 L99 29 L114 22 L126 33 L143 29 L153 55 L152 86 L143 80 L136 107 L125 92 L116 103 L104 84 L94 103 L82 87 L72 105 L62 92 L56 108Z',
+    'curtain-shag': 'M49 85 Q39 29 99 27 Q159 29 151 85 L142 78 L135 106 L126 92 L118 101 Q108 84 100 54 Q92 85 81 101 L73 93 L64 106 L57 85Z',
+    'tousled-waves': 'M49 85 Q38 63 50 49 Q43 30 70 29 Q83 20 100 27 Q119 20 132 30 Q158 30 150 49 Q162 64 151 85 L141 78 L134 102 Q123 97 117 88 L108 100 L98 82 L88 100 L79 89 L67 103 L58 89Z',
+    'messy-pixie': 'M50 84 L46 55 L59 47 L56 34 L74 37 L84 25 L96 31 L108 24 L118 34 L135 29 L149 48 L150 83 L140 73 L134 95 L124 84 L114 100 L103 84 L92 99 L81 85 L70 102 L60 88Z',
+    'messy-side-fringe': 'M50 84 Q40 29 100 27 Q158 28 150 84 L141 76 Q134 95 117 108 L121 94 Q99 107 80 109 L86 98 Q68 104 57 99Z',
+    'messy-ponytail': 'M50 84 Q39 29 100 28 Q158 29 150 84 L141 76 L136 103 L126 89 L116 100 L105 84 L94 100 L83 87 L72 102 L61 89 L56 104Z',
+    'messy-space-buns': 'M50 84 Q40 29 100 28 Q158 29 150 84 L141 76 L135 102 L126 91 L116 103 L105 86 L94 101 L83 87 L72 103 L62 91 L56 102Z',
+    'choppy-long-bangs': 'M50 84 Q40 28 100 27 Q159 28 150 84 L142 76 L137 108 L127 94 L118 106 L108 91 L98 105 L88 90 L78 107 L68 93 L59 106Z',
   }
   return (
     <svg className={className} viewBox="0 0 200 220" role="img" aria-label="Customized character">
@@ -67,13 +91,15 @@ export function CharacterPreview({ character: c, emotion = 1, className = '' }: 
         {c.hairStyle === 'man-bun' && <circle cx="141" cy="38" r="13" fill={c.hair}/>}
         {c.hairStyle === 'top-knot' && <circle cx="100" cy="23" r="16" fill={c.hair}/>}
         {c.hairStyle === 'space-buns' && <><circle cx="58" cy="32" r="18" fill={c.hair}/><circle cx="142" cy="32" r="18" fill={c.hair}/></>}
+        {c.hairStyle === 'messy-space-buns' && <><path d="M43 40 L36 32 L43 28 L40 19 L50 20 L56 12 L63 19 L72 17 L71 27 L79 33 L72 40Z" fill={c.hair}/><path d="M157 40 L164 32 L157 28 L160 19 L150 20 L144 12 L137 19 L128 17 L129 27 L121 33 L128 40Z" fill={c.hair}/></>}
         {c.hairStyle === 'half-up' && <circle cx="100" cy="28" r="13" fill={c.hair}/>}
         {c.hairStyle === 'ponytail' && <path d="M137 43 Q177 26 172 83 Q170 115 148 130 L139 75Z" fill={c.hair} />}
+        {c.hairStyle === 'messy-ponytail' && <path d="M136 42 Q172 25 174 61 L181 53 L177 79 L183 77 Q177 116 156 138 L159 121 L147 130 L139 75Z" fill={c.hair}/>}
         {c.hairStyle === 'low-ponytail' && <path d="M135 82 Q176 72 169 120 Q166 147 146 159 L137 105Z" fill={c.hair}/>}
         {c.hairStyle === 'side-ponytail' && <path d="M139 55 Q180 46 177 93 Q176 130 154 151 L141 85Z" fill={c.hair}/>}
         {c.hairStyle === 'pigtails' && <><path d="M57 77 Q25 75 27 112 Q29 143 48 153 L62 103Z" fill={c.hair}/><path d="M143 77 Q175 75 173 112 Q171 143 152 153 L138 103Z" fill={c.hair}/></>}
         {c.hairStyle === 'twintails' && <><path d="M58 48 Q20 38 24 83 Q25 117 44 131 L60 79Z" fill={c.hair}/><path d="M142 48 Q180 38 176 83 Q175 117 156 131 L140 79Z" fill={c.hair}/></>}
-        {long && <path d={['bob', 'lob', 'shaggy', 'long-messy', 'mullet', 'shag'].includes(c.hairStyle) ? 'M50 74 Q41 27 100 27 Q159 27 150 74 L156 135 Q100 149 44 135Z' : c.hairStyle === 'long-curly' ? 'M50 74 Q32 42 51 31 Q100 8 149 31 Q168 42 150 74 Q165 88 153 101 Q167 115 155 128 Q168 145 157 164 Q100 152 43 164 Q32 145 45 128 Q33 115 47 101 Q35 88 50 74Z' : c.hairStyle === 'long-wavy' ? 'M50 74 Q41 27 100 27 Q159 27 150 74 Q161 88 153 103 Q164 119 155 135 Q166 150 160 164 Q100 152 40 164 Q34 150 45 135 Q36 119 47 103 Q39 88 50 74Z' : 'M50 74 Q41 27 100 27 Q159 27 150 74 L160 164 Q100 152 40 164Z'} fill={c.hair}/>}
+        {long && <path d={shortBack.includes(c.hairStyle) ? 'M50 74 Q41 27 100 27 Q159 27 150 74 L156 135 Q100 149 44 135Z' : c.hairStyle === 'long-curly' ? 'M50 74 Q32 42 51 31 Q100 8 149 31 Q168 42 150 74 Q165 88 153 101 Q167 115 155 128 Q168 145 157 164 Q100 152 43 164 Q32 145 45 128 Q33 115 47 101 Q35 88 50 74Z' : ['long-wavy', 'tousled-waves'].includes(c.hairStyle) ? 'M50 74 Q41 27 100 27 Q159 27 150 74 Q161 88 153 103 Q164 119 155 135 Q166 150 160 164 Q100 152 40 164 Q34 150 45 135 Q36 119 47 103 Q39 88 50 74Z' : 'M50 74 Q41 27 100 27 Q159 27 150 74 L160 164 Q100 152 40 164Z'} fill={c.hair}/>}
         {c.hairStyle === 'side-braid' && <><path d="M140 91 Q170 110 158 166 L146 182 L133 168 L135 111Z" fill={c.hair}/><path d="M137 121 l22 10 M135 140 l23 10 M137 158 l18 8" fill="none"/></>}
         {c.hairStyle === 'braids' && <><path d="M51 92 Q30 121 45 169 L57 176 L67 163 L61 103Z" fill={c.hair}/><path d="M149 92 Q170 121 155 169 L143 176 L133 163 L139 103Z" fill={c.hair}/><path d="M43 125 l18 9 M42 143 l19 9 M157 125 l-18 9 M158 143 l-19 9" fill="none"/></>}
         <path d="M74 139 L74 157 Q49 161 39 180 L33 220 H167 L161 180 Q151 161 126 157 L126 139Z" fill={c.skin}/>
@@ -84,11 +110,12 @@ export function CharacterPreview({ character: c, emotion = 1, className = '' }: 
         {c.outfit === 'preppy' && <><path d="M74 153 L100 170 L87 181 L73 160 M126 153 L100 170 L113 181 L127 160" fill="#fffaf4"/><path d="M100 170 L95 187 L100 194 L105 187Z" fill="#aa727b"/></>}
         <ellipse cx="52" cy="101" rx="9" ry="14" fill={c.skin}/><ellipse cx="148" cy="101" rx="9" ry="14" fill={c.skin}/>
         <path d="M51 76 Q51 35 100 35 Q149 35 149 76 L147 108 Q144 145 100 151 Q56 145 53 108Z" fill={c.skin}/>
-        <path d={front[c.hairStyle]} fill={c.hair}/>
-        {c.accessories.includes('clip') && <path d="M127 53 l12 6 M124 59 l12 6" stroke="#f8c56d" strokeWidth="4"/>}
+        {!eyeCovering && <path d={front[c.hairStyle]} fill={c.hair}/>}
         {blush && <g fill="#ee8594" stroke="none" opacity={emotion >= 4 ? '.65' : '.38'}><ellipse cx="66" cy="112" rx="11" ry="6"/><ellipse cx="134" cy="112" rx="11" ry="6"/></g>}
         {hearts ? <g fill={emotion === 6 ? '#cf3055' : '#eb6480'} stroke="none"><path d="M75 111 C56 99 63 87 75 96 C87 87 94 99 75 111Z"/><path d="M125 111 C106 99 113 87 125 96 C137 87 144 99 125 111Z"/></g> : happy ? <path d="M65 103 Q75 92 85 103 M115 103 Q125 92 135 103" fill="none"/> : <><ellipse cx="75" cy="102" rx={emotion === 7 ? 8 : 6} ry={emotion === 7 ? 11 : 9} fill={c.eyes}/><ellipse cx="125" cy="102" rx={emotion === 7 ? 8 : 6} ry={emotion === 7 ? 11 : 9} fill={c.eyes}/><g fill="#fff" stroke="none"><circle cx="77" cy="99" r="2.5"/><circle cx="127" cy="99" r="2.5"/></g></>}
+        {eyeCovering && <path d={front[c.hairStyle]} fill={c.hair}/>}
         {c.hairStyle === 'long-messy' && <path d="M51 77 L64 84 L76 76 L88 88 L100 77 L111 89 L122 76 L135 87 L149 77 L145 99 L136 101.8 L116 101.8 L109 95 L103 101.8 L85 101.8 L80 96 L75 101.8 L62 101.8 L54 96Z" fill={c.hair} stroke="none"/>}
+        {c.accessories.includes('clip') && <path d="M127 53 l12 6 M124 59 l12 6" stroke="#f8c56d" strokeWidth="4"/>}
         {emotion === 0 || emotion === 7 ? <path d="M88 128 Q100 122 112 128 M57 83 l-7 -7 M143 83 l7 -7" fill="none"/> : emotion === 5 || emotion === 6 ? <path d="M91 125 Q100 140 109 125Z" fill="#b74f62"/> : <path d={emotion === 1 ? 'M92 127 L108 127' : 'M91 125 Q100 133 109 125'} fill="none"/>}
         {emotion === 0 && <path d="M151 83 Q161 95 153 99 Q145 97 151 83Z" fill="#a5d7e4" strokeWidth="2"/>}
         {c.accessories.includes('glasses') && <g fill="none" strokeWidth="2.5"><rect x="61" y="91" width="28" height="22" rx="8"/><rect x="111" y="91" width="28" height="22" rx="8"/><path d="M89 99 Q100 93 111 99 M61 98 L54 96 M139 98 L146 96"/></g>}
