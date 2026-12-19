@@ -23,7 +23,7 @@ export function EmotionStage({ characters, onCustomize }: { characters: [Charact
         <div className="stage-grid" aria-hidden="true"/>
         <div className="stage-pill"><span>✦</span> {stage.name}</div>
         <div className="thought-dots" aria-hidden="true"><i/><i/><i/></div>
-        <div className="thought-cloud"><div className="cloud-inner"><CharacterPreview character={characters[1]} emotion={2}/></div><span className="cloud-sparkle">✦</span></div>
+        <div className="thought-cloud"><div className="cloud-inner"><CharacterPreview character={characters[1]}/></div><span className="cloud-sparkle">✦</span></div>
         <div className={`thinker ${index === 0 || index === 7 ? 'shiver' : index >= 4 ? 'heartbeat' : ''}`}><CharacterPreview character={characters[0]} emotion={index}/></div>
         {stage.particle !== '·' && <div className={`particles ${index === 7 ? 'fast' : ''}`} aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <span key={i} style={{ left: `${18 + i * 11}%`, animationDelay: `${i * -0.65}s` }}>{stage.particle}</span>)}</div>}
         <span className="canvas-caption">A LITTLE WORLD OF FEELINGS ✦</span>

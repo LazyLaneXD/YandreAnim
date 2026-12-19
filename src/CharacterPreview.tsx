@@ -6,7 +6,7 @@ interface Props {
   className?: string
 }
 
-export function CharacterPreview({ character: c, emotion = 2, className = '' }: Props) {
+export function CharacterPreview({ character: c, emotion = 1, className = '' }: Props) {
   const long = ['straight', 'wavy', 'bob', 'twintails', 'ponytail', 'wolf', 'braids'].includes(c.hairStyle)
   const hearts = emotion >= 4 && emotion <= 6
   const happy = emotion === 3
